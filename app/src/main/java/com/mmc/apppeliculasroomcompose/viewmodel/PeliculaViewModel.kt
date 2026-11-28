@@ -13,27 +13,44 @@ class PeliculaViewModel(private val dao: PeliculaDao) : ViewModel() {
     val listaPeliculas: Flow<List<Pelicula>> = dao.obtenerTodas()
 
     // Registrar una película
-    fun agregarPelicula(titulo: String, genero: String, anio: Int) {
+    fun agregarPelicula(
+        titulo: String,
+        genero: String,
+        anio: Int,
+        onSuccess: () -> Unit = {}
+    ) {
         viewModelScope.launch {
             dao.insertar(
                 Pelicula(titulo = titulo, genero = genero, anio = anio)
             )
+            onSuccess()
         }
     }
 
     // Actualizar una película existente
-    fun actualizarPelicula(id: Int, titulo: String, genero: String, anio: Int) {
+    fun actualizarPelicula(
+        id: Int,
+        titulo: String,
+        genero: String,
+        anio: Int,
+        onSuccess: () -> Unit = {}
+    ) {
         viewModelScope.launch {
             dao.actualizar(
                 Pelicula(id = id, titulo = titulo, genero = genero, anio = anio)
             )
+            onSuccess()
         }
     }
 
     // Eliminar una película
-    fun eliminarPelicula(pelicula: Pelicula) {
+    fun eliminarPelicula(
+        pelicula: Pelicula,
+        onSuccess: () -> Unit = {}
+    ) {
         viewModelScope.launch {
             dao.eliminar(pelicula)
+            onSuccess()
         }
     }
 
